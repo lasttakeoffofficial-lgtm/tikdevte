@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tikDevTE : widgets et alertes pour tes LIVE</title>
+  <meta name="description" content="tikDevTE : widgets, alertes sonores et actions pour tes LIVE. Application gratuite pour Windows.">
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: #141828;
+      --line: #252b45;
+      --text: #eef0fa;
+      --muted: #9aa2c2;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* En-tête */
+    header { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; color: var(--text); }
+    .logo span {
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+
+    /* Haut de page */
+    .hero { padding: 80px 0 64px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 760px; margin: 0 auto 18px; }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 36px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 30px; border-radius: 14px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      color: #0b0d17; font-weight: 700; font-size: 1.1rem; text-decoration: none;
+      box-shadow: 0 10px 40px -10px rgba(34, 211, 238, 0.55);
+      transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 22px; height: 22px; }
+    .dl-info { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+    .dl-info a { color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .lead { color: var(--muted); margin-bottom: 32px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .card .ico { font-size: 1.6rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Étapes */
+    ol.steps { list-style: none; counter-reset: s; display: grid; gap: 14px; }
+    ol.steps li {
+      counter-increment: s; position: relative;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px 18px 66px;
+    }
+    ol.steps li::before {
+      content: counter(s); position: absolute; left: 20px; top: 16px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #0b0d17; font-weight: 800; display: grid; place-items: center;
+    }
+    ol.steps li strong { display: block; margin-bottom: 2px; }
+    ol.steps li span { color: var(--muted); font-size: 0.95rem; }
+
+    .note {
+      margin-top: 20px; padding: 16px 20px; border-radius: 14px;
+      background: rgba(34, 211, 238, 0.07); border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--text); font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
+
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#"><span>tik</span>DevTE</a>
+      <nav>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#installer">Installer</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Haut de page avec le bouton de téléchargement -->
+  <div class="hero">
+    <div class="wrap">
+      <h1>Des widgets et des alertes <em>qui font vivre tes LIVE</em></h1>
+      <p>Classements, objectifs, pot à pièces, alertes sonores, actions sur cadeau… Ajoute-les dans LIVE Studio ou OBS en un clic.</p>
+      <a class="btn" id="dl-btn" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Télécharger pour Windows
+      </a>
+      <div class="dl-info" id="dl-info">Windows 10 et 11 · gratuit</div>
+    </div>
+  </div>
+
+  <!-- Fonctions -->
+  <section id="fonctions">
+    <div class="wrap">
+      <h2>Ce que fait tikDevTE</h2>
+      <p class="lead">Tout se règle depuis l'application, sans coder.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🏆</div><h3>Classements</h3><p>Top likes, top cadeaux, top 3 rotatif, MVP du LIVE, top combo.</p></div>
+        <div class="card"><div class="ico">🎯</div><h3>Objectifs</h3><p>Barres de likes, de partages, pot à pièces qui se remplit avec les cadeaux.</p></div>
+        <div class="card"><div class="ico">🔊</div><h3>Alertes sonores</h3><p>Un son par cadeau, follow, partage ou commande du chat. 24 sons intégrés ou les tiens.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>Actions et événements</h3><p>Vidéo, GIF, animation, texte lu à voix haute quand un spectateur envoie un cadeau.</p></div>
+        <div class="card"><div class="ico">⏱️</div><h3>Enchères et minuteurs</h3><p>Lance une enchère chronométrée avec un classement en direct.</p></div>
+        <div class="card"><div class="ico">✨</div><h3>Effets</h3><p>Cœurs flottants, pluie de cadeaux, bandeaux défilants.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation -->
+  <section id="installer">
+    <div class="wrap">
+      <h2>Installer en 2 minutes</h2>
+      <p class="lead">Pas besoin d'être administrateur ni d'installer autre chose.</p>
+      <ol class="steps">
+        <li><strong>Télécharge l'installateur</strong><span>Clique sur « Télécharger pour Windows » en haut de la page.</span></li>
+        <li><strong>Lance le fichier tikDevTE-Setup</strong><span>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span></li>
+        <li><strong>Entre ton pseudo TikTok</strong><span>Dans la page Connexion. L'appli se connecte toute seule dès que ton LIVE démarre.</span></li>
+        <li><strong>Ajoute un widget à ton LIVE</strong><span>Galerie de widgets → Ajouter → Copier le lien → dans LIVE Studio : Ajouter une source → Lien.</span></li>
+      </ol>
+      <div class="note">
+        Pourquoi ce message de Windows ? L'application n'a pas encore de signature numérique (un certificat payant). Elle ne contient rien de dangereux : c'est le message affiché pour toutes les nouvelles applications non signées.
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions fréquentes -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions fréquentes</h2>
+      <p class="lead">&nbsp;</p>
+      <details><summary>Est-ce que je dois donner mon mot de passe TikTok ?</summary><p>Non, jamais. tikDevTE lit seulement les événements publics de ton LIVE (cadeaux, likes, commentaires), comme un spectateur. Il demande juste ton pseudo.</p></details>
+      <details><summary>Ça marche avec OBS ?</summary><p>Oui. Dans OBS : Source → Navigateur, puis colle le lien du widget.</p></details>
+      <details><summary>L'application doit rester ouverte pendant le LIVE ?</summary><p>Oui, c'est elle qui reçoit les événements et met les widgets à jour.</p></details>
+      <details><summary>Comment mettre à jour ?</summary><p>Télécharge la dernière version sur cette page et installe-la par-dessus. Tes réglages et tes widgets sont conservés.</p></details>
+      <details><summary>C'est lié à TikTok ?</summary><p>Non. tikDevTE est un projet indépendant, il n'est ni affilié ni approuvé par TikTok.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> tikDevTE · projet indépendant, non affilié à TikTok.</span>
+      <span><a href="#" id="all-versions">Toutes les versions</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // ==== À RÉGLER UNE SEULE FOIS ====
+    // OWNER = le pseudo GitHub du propriétaire du dépôt
+    // REPO  = le nom du dépôt (celui qui contient ce site et les versions)
+    const OWNER = "lasttakeoffofficial-lgtm";
+    const REPO = "tikdevte";
+    // =================================
+
+    const releasesPage = `https://github.com/${OWNER}/${REPO}/releases/latest`;
+    const btn = document.getElementById("dl-btn");
+    const info = document.getElementById("dl-info");
+    document.getElementById("all-versions").href = `https://github.com/${OWNER}/${REPO}/releases`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Par défaut, le bouton mène à la page de la dernière version
+    btn.href = releasesPage;
+
+    // On demande à GitHub la dernière version publiée pour trouver le fichier .exe
+    fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`)
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(release => {
+        const exe = (release.assets || []).find(a => a.name.toLowerCase().endsWith(".exe"));
+        if (!exe) return;
+        btn.href = exe.browser_download_url; // lien direct vers l'installateur
+        const mo = Math.round(exe.size / 1024 / 1024);
+        info.textContent = `Version ${release.tag_name} · ${mo} Mo · Windows 10 et 11 · gratuit`;
+      })
+      .catch(() => {
+        // Si GitHub ne répond pas, le bouton garde le lien vers la page des versions
+      });
+  </script>
+</body>
+</html>

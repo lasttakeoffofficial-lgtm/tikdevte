@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité · tikDevTE</title>
+  <meta name="description" content="Données utilisées par tikDevTE : où elles restent et à qui elles sont envoyées.">
+  <link rel="stylesheet" href="legal.css">
+</head>
+<body>
+  <header><div class="wrap"><a class="logo" href="./"><span>tik</span>DevTE</a><a href="./">← Retour au site</a></div></header>
+  <main class="wrap">
+    <h1>Confidentialité</h1>
+    <p class="date">Mis à jour le 20 décembre 2026</p>
+    <p>tikDevTE fonctionne sur ton PC. Il n'y a pas de compte à créer et ton mot de passe TikTok n'est jamais demandé. Cette page décrit la version 1.11.1.</p>
+    <h2>Ce qui reste sur ton PC</h2>
+    <ul>
+      <li>tes réglages, tes widgets, tes images et tes sons ;</li>
+      <li>ta clé Gemini, ta clé de signature TikTok si tu en ajoutes une, et ta clé de licence Pro ;</li>
+      <li>l'historique de tes LIVE : pseudos, commentaires, cadeaux et statistiques.</li>
+    </ul>
+    <p>Ces données sont dans le dossier <code>%APPDATA%\tikDevTE\data</code>. Tu peux supprimer une session depuis l'historique de l'application. Pour tout effacer, ferme tikDevTE puis supprime ce dossier.</p>
+    <h2>Ce qui est envoyé à d'autres services</h2>
+    <div class="table"><table>
+      <tr><th>Service</th><th>Quand</th><th>Données</th></tr>
+      <tr><td>TikTok<br><a href="https://www.tiktok.com/legal/page/eea/terms-of-service/fr">Conditions</a></td><td>Connexion à un LIVE, affichage des avatars et des cadeaux</td><td>Pseudo du compte en LIVE, adresse IP</td></tr>
+      <tr><td>Euler Stream<br><a href="https://www.eulerstream.com/terms">Conditions</a> · <a href="https://www.eulerstream.com/privacy">Confidentialité</a></td><td>Signature de la connexion au LIVE</td><td>Informations sur le LIVE, adresse IP et ta clé si tu en as une</td></tr>
+      <tr><td>Google Gemini<br><a href="https://ai.google.dev/gemini-api/terms">Conditions</a> · <a href="https://policies.google.com/privacy?hl=fr">Confidentialité</a></td><td>Seulement si tu actives un jeu IA</td><td>Ta clé Gemini, le pseudo et le message du spectateur, ou le cadeau envoyé</td></tr>
+      <tr><td>Google Fonts<br><a href="https://policies.google.com/privacy?hl=fr">Confidentialité</a></td><td>Chargement de certaines polices</td><td>Adresse IP</td></tr>
+      <tr><td>Serveur de licences tikDevTE, chez Cloudflare<br><a href="https://www.cloudflare.com/fr-fr/privacypolicy/">Confidentialité</a></td><td>Activation et vérification du pass Pro</td><td>Clé de licence, identifiant aléatoire du PC, adresse IP</td></tr>
+      <tr><td>Payhip<br><a href="https://payhip.com/terms">Conditions</a> · <a href="https://payhip.com/privacy">Confidentialité</a></td><td>Achat du pass Pro</td><td>Données de commande et de paiement, saisies sur Payhip. L'application ne voit pas tes coordonnées bancaires</td></tr>
+    </table></div>
+    <p>Si tu ajoutes un webhook dans une action, les informations de l'événement sont aussi envoyées à l'adresse que tu as choisie.</p>
+    <h2>Tes spectateurs</h2>
+    <p>Si tu utilises les jeux IA, préviens tes spectateurs que leurs messages peuvent être envoyés à une IA et affichés à l'écran.</p>
+    <h2>Ce site</h2>
+    <p>Ce site ne contient ni publicité, ni outil de statistiques, ni cookie ajouté par tikDevTE. Il est hébergé par GitHub, qui reçoit ton adresse IP quand tu l'ouvres (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">confidentialité de GitHub</a>).</p>
+    <h2>Tes droits</h2>
+    <p>Tu peux demander l'accès à tes données ou leur suppression. N'écris jamais de clé ni d'information privée dans un message public. Si tu penses que tes droits ne sont pas respectés, tu peux contacter la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+  </main>
+  <footer><div class="wrap"><a href="informations-legales.html">Informations légales</a><a href="confidentialite.html">Confidentialité</a><a href="licences.html">Licences</a></div></footer>
+</body>
+</html>

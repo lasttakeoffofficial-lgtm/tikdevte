@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tikDevTE : widgets et alertes pour tes LIVE</title>
-  <meta name="description" content="tikDevTE : widgets, alertes sonores et actions pour tes LIVE. Application gratuite pour Windows.">
+  <meta name="description" content="tikDevTE : widgets, alertes sonores et actions pour tes LIVE. Application gratuite pour Windows, avec un pass Pro en option.">
   <style>
     :root {
       --bg: #0b0d17;
@@ -71,6 +71,17 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
 
+    /* Gratuit ou Pro */
+    .tag { display: inline-block; padding: 1px 9px; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #0b0d17; font-size: 0.72rem; font-weight: 800; vertical-align: middle; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .plans .is-pro { border-color: var(--violet); }
+    .price { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .price small { font-size: 0.95rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .plans ul { list-style: none; display: grid; gap: 8px; }
+    .plans li { position: relative; padding-left: 26px; }
+    .plans li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
+    .plans .card p { margin-top: 14px; }
+
     /* Étapes */
     ol.steps { list-style: none; counter-reset: s; display: grid; gap: 14px; }
     ol.steps li {
@@ -114,6 +125,7 @@
       <a class="logo" href="#"><span>tik</span>DevTE</a>
       <nav>
         <a href="#fonctions">Fonctions</a>
+        <a href="#pro">Gratuit ou Pro</a>
         <a href="#installer">Installer</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -129,7 +141,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         Télécharger pour Windows
       </a>
-      <div class="dl-info" id="dl-info">Windows 10 et 11 · gratuit</div>
+      <div class="dl-info" id="dl-info">Windows 10 et 11 · gratuit, avec pass Pro en option</div>
     </div>
   </div>
 
@@ -139,13 +151,46 @@
       <h2>Ce que fait tikDevTE</h2>
       <p class="lead">Tout se règle depuis l'application, sans coder.</p>
       <div class="grid">
-        <div class="card"><div class="ico">🏆</div><h3>Classements</h3><p>Top likes, top cadeaux, top 3 rotatif, MVP du LIVE, top combo.</p></div>
-        <div class="card"><div class="ico">🎯</div><h3>Objectifs</h3><p>Barres de likes, de partages, pot à pièces qui se remplit avec les cadeaux.</p></div>
+        <div class="card"><div class="ico">🏆</div><h3>Classements</h3><p>Top likes, top cadeaux, top 3 rotatif, top de la semaine et du mois.</p></div>
+        <div class="card"><div class="ico">🎯</div><h3>Objectifs</h3><p>Barres de likes, de partages et compteurs en direct pour motiver ton chat.</p></div>
         <div class="card"><div class="ico">🔊</div><h3>Alertes sonores</h3><p>Un son par cadeau, follow, partage ou commande du chat. 24 sons intégrés ou les tiens.</p></div>
         <div class="card"><div class="ico">⚡</div><h3>Actions et événements</h3><p>Vidéo, GIF, animation, texte lu à voix haute quand un spectateur envoie un cadeau.</p></div>
-        <div class="card"><div class="ico">⏱️</div><h3>Enchères et minuteurs</h3><p>Lance une enchère chronométrée avec un classement en direct.</p></div>
+        <div class="card"><div class="ico">⏱️</div><h3>Widgets interactifs <span class="tag">Pro</span></h3><p>Roue de tirage, pot à pièces, enchères, compte à rebours, top cadeau et top combo.</p></div>
         <div class="card"><div class="ico">✨</div><h3>Effets</h3><p>Cœurs flottants, pluie de cadeaux, bandeaux défilants.</p></div>
+        <div class="card"><div class="ico">🎭</div><h3>Jeux IA <span class="tag">Pro</span></h3><p>« Chez le daron » et « TU AS TORT » : des personnages 3D qui répondent à ton chat.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Gratuit ou Pro -->
+  <section id="pro">
+    <div class="wrap">
+      <h2>Gratuit ou Pro ?</h2>
+      <p class="lead">L'application est gratuite. Le pass Pro est facultatif et ajoute des fonctions en plus.</p>
+      <div class="plans">
+        <div class="card">
+          <h3>Gratuit</h3>
+          <div class="price">0 €</div>
+          <ul>
+            <li>Widgets, alertes et compteurs</li>
+            <li>Alertes sonores, actions et événements</li>
+            <li>Classements en liste, semaine et mois</li>
+            <li>Styles visuels (Cartoon, Néon, Luxe doré…)</li>
+          </ul>
+        </div>
+        <div class="card is-pro">
+          <h3>Pass Pro <span class="tag">30 jours</span></h3>
+          <div class="price">4,99 € <small>pour 30 jours</small></div>
+          <ul>
+            <li>Tout ce qui est gratuit</li>
+            <li>Jeux IA : Chez le daron et TU AS TORT</li>
+            <li>Roue, pot à pièces, enchères, compte à rebours, top cadeau et top combo</li>
+            <li>Classements podium, cartes, course et style TikTok</li>
+          </ul>
+          <p>Sans renouvellement automatique, pour 1 PC. Le pass se prend depuis la page Pro de l'application.</p>
+        </div>
+      </div>
+      <div class="note">Les jeux IA utilisent Google Gemini : il faut ajouter ta propre clé API Gemini dans l'application.</div>
     </div>
   </section>
 
@@ -156,7 +201,7 @@
       <p class="lead">Pas besoin d'être administrateur ni d'installer autre chose.</p>
       <ol class="steps">
         <li><strong>Télécharge l'installateur</strong><span>Clique sur « Télécharger pour Windows » en haut de la page.</span></li>
-        <li><strong>Lance le fichier tikDevTE-Setup</strong><span>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span></li>
+        <li><strong>Lance le fichier tikDevTE-launcher-Setup</strong><span>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span></li>
         <li><strong>Entre ton pseudo TikTok</strong><span>Dans la page Connexion. L'appli se connecte toute seule dès que ton LIVE démarre.</span></li>
         <li><strong>Ajoute un widget à ton LIVE</strong><span>Galerie de widgets → Ajouter → Copier le lien → dans LIVE Studio : Ajouter une source → Lien.</span></li>
       </ol>
@@ -174,6 +219,7 @@
       <details><summary>Est-ce que je dois donner mon mot de passe TikTok ?</summary><p>Non, jamais. tikDevTE lit seulement les événements publics de ton LIVE (cadeaux, likes, commentaires), comme un spectateur. Il demande juste ton pseudo.</p></details>
       <details><summary>Ça marche avec OBS ?</summary><p>Oui. Dans OBS : Source → Navigateur, puis colle le lien du widget.</p></details>
       <details><summary>L'application doit rester ouverte pendant le LIVE ?</summary><p>Oui, c'est elle qui reçoit les événements et met les widgets à jour.</p></details>
+      <details><summary>L'application est vraiment gratuite ?</summary><p>Oui. Le pass Pro est facultatif : il coûte 4,99 € pour 30 jours et ne se renouvelle pas tout seul. À la fin, les fonctions gratuites continuent de marcher.</p></details>
       <details><summary>Comment mettre à jour ?</summary><p>Télécharge la dernière version sur cette page et installe-la par-dessus. Tes réglages et tes widgets sont conservés.</p></details>
       <details><summary>C'est lié à TikTok ?</summary><p>Non. tikDevTE est un projet indépendant, il n'est ni affilié ni approuvé par TikTok.</p></details>
     </div>
@@ -211,7 +257,7 @@
         if (!exe) return;
         btn.href = exe.browser_download_url; // lien direct vers l'installateur
         const mo = Math.round(exe.size / 1024 / 1024);
-        info.textContent = `Version ${release.tag_name} · ${mo} Mo · Windows 10 et 11 · gratuit`;
+        info.textContent = `Version ${release.tag_name} · ${mo} Mo · Windows 10 et 11 · gratuit, avec pass Pro en option`;
       })
       .catch(() => {
         // Si GitHub ne répond pas, le bouton garde le lien vers la page des versions

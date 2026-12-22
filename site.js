@@ -3,7 +3,7 @@ const PROPRIETAIRE = "lasttakeoffofficial-lgtm"; // pseudo GitHub
 const DEPOT = "tikdevte";                        // dépôt qui contient le site et les versions
 // Colle ici le lien VirusTotal ET la version analysée. Tant que c'est vide, rien ne s'affiche.
 // Quand une nouvelle version sort, l'ancien lien se cache tout seul : refais l'analyse.
-const VIRUSTOTAL = { lien: "", version: "v1.21.0" };
+const VIRUSTOTAL = { lien: "https://www.virustotal.com/gui/file/e96d81e69b88d27c8107878efcd97ccff3511a8756f508f745e3457f57ef9e9e", version: "v1.21.0" };
 // ======================
 
 document.documentElement.classList.add("js");

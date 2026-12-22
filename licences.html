@@ -5,32 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Licences des logiciels utilisés · tikDevTE</title>
   <meta name="description" content="Logiciels libres utilisés par tikDevTE et leurs licences.">
-  <link rel="stylesheet" href="legal.css">
+  <meta name="theme-color" content="#080b11">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/icone-48.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><div class="wrap"><a class="logo" href="./"><span>tik</span>DevTE</a><a href="./">← Retour au site</a></div></header>
-  <main class="wrap">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete"><div class="large"><a class="logo" href="./"><img src="images/icone-180.png" width="42" height="42" alt="">tikDevTE</a><a class="retour" href="./">Retour au site</a></div></header>
+  <main id="contenu" class="large"><div class="texte">
     <h1>Licences des logiciels utilisés</h1>
-    <p class="date">Mis à jour le 20 décembre 2026</p>
-    <p>tikDevTE utilise des logiciels libres créés par d'autres personnes. Cette liste correspond à la version 1.11.1. Merci à leurs auteurs.</p>
+    <p class="date">Mis à jour le 22 décembre 2026</p>
+    <p>tikDevTE utilise des logiciels libres créés par d'autres personnes. Cette liste correspond à la version 1.21.0. Merci à leurs auteurs.</p>
+
     <h2>Modules principaux</h2>
-    <div class="table"><table>
-      <tr><th>Logiciel</th><th>Rôle</th><th>Licence</th></tr>
+    <div class="tableau" tabindex="0" role="region" aria-label="Modules principaux et licences"><table>
+      <tr><th scope="col">Logiciel</th><th scope="col">Rôle</th><th scope="col">Licence</th></tr>
       <tr><td><a href="https://github.com/zerodytrash/TikTok-Live-Connector">tiktok-live-connector 2.5.0</a></td><td>Lire les événements publics d'un LIVE</td><td><a href="https://opensource.org/license/agpl-v3">AGPL-3.0</a></td></tr>
-      <tr><td><a href="https://github.com/isaackogan/TikTok-Webcast-Protobuf">tiktok-live-proto</a></td><td>Décoder les messages du LIVE</td><td><a href="https://opensource.org/license/agpl-v3">AGPL-3.0</a></td></tr>
+      <tr><td><a href="https://github.com/isaackogan/TikTok-Webcast-Protobuf">tiktok-live-proto 0.2.4</a></td><td>Décoder les messages du LIVE</td><td><a href="https://opensource.org/license/agpl-v3">AGPL-3.0</a></td></tr>
+      <tr><td><a href="https://github.com/EulerStream/Euler-Api-Sdk">tiktok-live-api-sdk 0.4.0-beta1</a></td><td>Signer la connexion au LIVE</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
       <tr><td><a href="https://github.com/googleapis/js-genai">@google/genai 3.9.0</a></td><td>Jeux IA avec Google Gemini</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></td></tr>
-      <tr><td><a href="https://github.com/electron/electron/blob/main/LICENSE">Electron</a></td><td>Application Windows</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
+      <tr><td><a href="https://github.com/electron/electron/blob/main/LICENSE">Electron 45.7.0</a></td><td>Application Windows</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
+      <tr><td><a href="https://github.com/electron-userland/electron-builder">electron-updater 6.8.11</a></td><td>Mises à jour de l'application</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
       <tr><td><a href="https://github.com/mrdoob/three.js">three.js 0.187.0</a></td><td>Scènes 3D</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
       <tr><td><a href="https://github.com/expressjs/express">Express 5.3.0</a></td><td>Serveur local</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
       <tr><td><a href="https://github.com/websockets/ws">ws 8.23.1</a></td><td>Mise à jour des widgets en direct</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
       <tr><td><a href="https://github.com/colinhacks/zod">Zod 4.6.7</a></td><td>Vérification des données</td><td><a href="https://opensource.org/license/mit">MIT</a></td></tr>
     </table></div>
+
     <h2>Autres modules</h2>
     <p>Ces logiciels utilisent eux-mêmes d'autres modules, sous licences MIT, BSD, ISC, Apache-2.0 et 0BSD. Le texte de leur licence se trouve dans le dossier d'installation de tikDevTE, sous <code>resources\app\node_modules</code>.</p>
     <p>Les licences d'Electron et de Chromium sont dans les fichiers <code>LICENSE.electron.txt</code> et <code>LICENSES.chromium.html</code> du même dossier d'installation.</p>
+
+    <h2>Polices de ce site</h2>
+    <p>Archivo (<a href="polices/LICENCE-Archivo.txt">licence</a>) et Inter (<a href="polices/LICENCE-Inter.txt">licence</a>), sous SIL Open Font License 1.1.</p>
+
     <h2>Marques</h2>
     <p>TikTok, Google, Gemini, OBS, Windows et les autres noms cités appartiennent à leurs propriétaires. tikDevTE n'est ni affilié à ces entreprises ni approuvé par elles.</p>
-  </main>
-  <footer><div class="wrap"><a href="informations-legales.html">Informations légales</a><a href="confidentialite.html">Confidentialité</a><a href="licences.html">Licences</a></div></footer>
+  </div></main>
+  <footer class="pied"><div class="large"><p>Projet indépendant, non affilié à TikTok.</p><nav aria-label="Liens utiles"><a href="informations-legales.html">Informations légales</a><a href="confidentialite.html">Confidentialité</a><a href="licences.html" aria-current="page">Licences</a></nav></div></footer>
 </body>
 </html>
